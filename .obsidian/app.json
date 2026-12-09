@@ -1,4 +1,5 @@
 {
   "newLinkFormat": "relative",
-  "trashOption": "local"
+  "trashOption": "local",
+  "alwaysUpdateLinks": true
 }
