@@ -5,5 +5,7 @@
   "templater-obsidian",
   "obsidian-kanban",
   "homepage",
-  "obsidian-git"
+  "obsidian-git",
+  "code-styler",
+  "codeblock-customizer"
 ]
