@@ -58,8 +58,14 @@ PC13
 
 ```c
 if(HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_13) == GPIO_PIN_RESET){
-//ボタンが押された
-
+	HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_SET);
+}else{
+	HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);	
 }
+```
+
+```
+ボタンON　→　LED点灯
+ボタンOFF　→　LED消灯
 ```
 
