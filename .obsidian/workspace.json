@@ -4,21 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "71d8964da55bd4a0",
+        "id": "4509724f8bf84da7",
         "type": "tabs",
         "children": [
           {
-            "id": "0b4dc893a72cc717",
+            "id": "e7a7b303c61786dc",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "02_研究/STM.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "STM"
+              "title": "新規タブ"
             }
           }
         ]
@@ -204,10 +200,15 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "0b4dc893a72cc717",
+  "active": "e7a7b303c61786dc",
   "lastOpenFiles": [
-    "obsidian 使用法.md",
+    "02.2制御/PI制御.md",
+    "02_研究/春ロボ.md.md",
+    "02.2制御/PID制御.md",
+    "02.2制御",
+    "01_授業/デモンストレーション物理.md",
     "02_研究/STM.md",
+    "obsidian 使用法.md",
     "06_日報/2026_12_17.md",
     "02_研究/マイクロマウス.md.md",
     "04_タスク/ToDo.md",
@@ -222,9 +223,7 @@
     "06_日報/2026_12_10.md",
     "09_テンプレート/daily.md",
     "06_日報/2026-12-09.md",
-    "01_授業/デモンストレーション物理.md",
     "09_テンプレート/Lecture.md",
-    "02_研究/春ロボ.md.md",
     "02_研究/ソフト.md",
     "02_研究/回路.md.md",
     "07_AI/ChatGPT.md",
@@ -232,8 +231,6 @@
     "ChatGPT.md.md",
     "09_テンプレート/部品管理.md.md",
     "Pasted image 20261209142415.png",
-    "07_AI/Claude.md",
-    "07_AI/Gemini.md",
     "Pasted image 20261209122910.png",
     "Pasted image 20261209122029.png",
     "Pasted image 20261209121612.png",
@@ -244,7 +241,6 @@
     "05_在庫管理",
     "04_タスク",
     "03_知識ノート",
-    "02_研究",
-    "01_授業"
+    "02_研究"
   ]
 }
