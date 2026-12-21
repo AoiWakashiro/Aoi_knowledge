@@ -11,14 +11,10 @@
             "id": "e7a7b303c61786dc",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "02.2制御/PI・PID制御.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "PI・PID制御"
+              "title": "新規タブ"
             }
           }
         ]
@@ -206,8 +202,8 @@
   },
   "active": "e7a7b303c61786dc",
   "lastOpenFiles": [
-    "02.2制御/PID制御.md",
     "02.2制御/PI・PID制御.md",
+    "02.2制御/PID制御.md",
     "02_研究/春ロボ.md.md",
     "02.2制御",
     "01_授業/デモンストレーション物理.md",
