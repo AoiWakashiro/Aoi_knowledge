@@ -4,17 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "4509724f8bf84da7",
+        "id": "2d2c0c8a1d0df982",
         "type": "tabs",
         "children": [
           {
-            "id": "e7a7b303c61786dc",
+            "id": "6b1946499bcbeddc",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "04_タスク/ToDo.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "新規タブ"
+              "title": "ToDo"
             }
           }
         ]
@@ -79,8 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "right": {
     "id": "7a95d358e2bdb72c",
@@ -200,8 +203,14 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "e7a7b303c61786dc",
+  "active": "6b1946499bcbeddc",
   "lastOpenFiles": [
+    "Dashboard.md",
+    "04_タスク/やりたいこと.md",
+    "04_タスク/ToDo.md",
+    "06_日報/2026_12_21.md",
+    "無題のファイル.base",
+    "無題のファイル.canvas",
     "02.2制御/PI・PID制御.md",
     "02.2制御/PID制御.md",
     "02_研究/春ロボ.md.md",
@@ -211,9 +220,6 @@
     "obsidian 使用法.md",
     "06_日報/2026_12_17.md",
     "02_研究/マイクロマウス.md.md",
-    "04_タスク/ToDo.md",
-    "04_タスク/やりたいこと.md",
-    "Dashboard.md",
     "02.1_ソフト/クラス.md",
     "02.1_ソフト/C++.md.md",
     "02.1_ソフト/変数宣言.md",
@@ -229,7 +235,6 @@
     "07_AI/ChatGPT.md",
     "05_在庫管理/ESP32.md.md",
     "ChatGPT.md.md",
-    "09_テンプレート/部品管理.md.md",
     "Pasted image 20261209142415.png",
     "Pasted image 20261209122910.png",
     "Pasted image 20261209122029.png",
@@ -240,7 +245,6 @@
     "06_日報",
     "05_在庫管理",
     "04_タスク",
-    "03_知識ノート",
-    "02_研究"
+    "03_知識ノート"
   ]
 }
