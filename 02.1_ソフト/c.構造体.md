@@ -71,8 +71,11 @@ typedef struct { float kp, ki, integral, limit; } PI;
 
 float PI_Update(PI *c, float target, float measured, float dt) {
     float err = target - measured;
+	    //目標との速度差
     float i_new = c->integral + c->ki * err * dt;
+	    //これまでの蓄積に、今回の「誤差×時間×ゲイン」を足した候補値
     float out = c->kp * err + i_new;
+	    //P項とI鋼
     if (out > c->limit)       out = c->limit;
     else if (out < -c->limit) out = -c->limit;
     else c->integral = i_new;   // 飽和中は積分を止める
