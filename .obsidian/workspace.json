@@ -4,39 +4,20 @@
     "type": "split",
     "children": [
       {
-        "id": "2d2c0c8a1d0df982",
+        "id": "4509724f8bf84da7",
         "type": "tabs",
         "children": [
           {
-            "id": "6b1946499bcbeddc",
+            "id": "e7a7b303c61786dc",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "06_日報/2026_12_21.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "2026_12_21"
-            }
-          },
-          {
-            "id": "dba6112f97cf5c3f",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "04_タスク/ToDo.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "ToDo"
+              "title": "新規タブ"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -218,12 +199,13 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "dba6112f97cf5c3f",
+  "active": "e7a7b303c61786dc",
   "lastOpenFiles": [
-    "06_日報/2026_12_21.md",
-    "04_タスク/ToDo.md",
-    "02_研究/マイクロマウス.md.md",
+    "02_研究/STM.md",
     "02.1_ソフト/C++.md.md",
+    "04_タスク/ToDo.md",
+    "06_日報/2026_12_21.md",
+    "02_研究/マイクロマウス.md.md",
     "02.1_ソフト/クラス.md",
     "06_日報/2026_12_10.md",
     "06_日報/2026_12_09.md",
@@ -236,7 +218,6 @@
     "02_研究/春ロボ.md.md",
     "02.2制御",
     "01_授業/デモンストレーション物理.md",
-    "02_研究/STM.md",
     "obsidian 使用法.md",
     "06_日報/2026_12_17.md",
     "02.1_ソフト/変数宣言.md",
