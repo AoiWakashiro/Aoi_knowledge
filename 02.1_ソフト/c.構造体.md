@@ -51,3 +51,29 @@ float dsx = Encoder_Delta(&enc_x);
 
 関数内の `e->prev` は `(*e).prev` と同じで、「eが指す構造体のprev」です。ポインタで渡すので、呼び出し元の `prev` が書き換わり、次の呼び出しに残ります。値渡し(`Encoder e`)にするとコピーが変わるだけなので、正しく動きません。
 `prev` を構造体に持たせることで、同じ関数を何個のエンコーダにも使いまわせる。
+
+③　PI制御
+元のコード
+```c
+typedef struct { float kp, ki, integral, limit; } PI;
+
+float PI_Update(PI *c, float target, float measured, float dt) {
+    float err = target - measured;
+    float i_new = c->integral + c->ki * err * dt;
+    float out = c->kp * err + i_new;
+    if (out > c->limit)       out = c->limit;
+    else if (out < -c->limit) out = -c->limit;
+    else c->integral = i_new;   // 飽和中は積分を止める
+    return out;                 // 符号はDIRピン、絶対値はPWMへ
+}
+```
+
+
+```c
+PI pi = { .kp = 1.0f, .ki = 0.5f, .limit = 999.0f };
+float out = PI_Update(&pi, 200.0f, speed, 0.01f);
+```
+
+`.kp =` の書き方は指示付き初期化子で、指定しなかった `integral` は0になります。数値は仮の値で、`limit` はPWMの最大値に合わせます。
+
+`kp`や`ki`は設定値、`integral`は前回から引き継ぐ状態です。モータごとに `PI` を1個用意すれば、積分値が混ざりません。
