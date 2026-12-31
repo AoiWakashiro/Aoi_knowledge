@@ -75,10 +75,13 @@ float PI_Update(PI *c, float target, float measured, float dt) {
     float i_new = c->integral + c->ki * err * dt;
 	    //これまでの蓄積に、今回の「誤差×時間×ゲイン」を足した候補値
     float out = c->kp * err + i_new;
-	    //P項とI鋼
+	    //P項とI項の合計
     if (out > c->limit)       out = c->limit;
     else if (out < -c->limit) out = -c->limit;
-    else c->integral = i_new;   // 飽和中は積分を止める
+	    //～limitに収める
+    else c->integral = i_new;
+	    //範囲内の時のみ積分値を保存
+	    //出力が頭打ちの間に積分が膨らむことを防ぐ
     return out;                 // 符号はDIRピン、絶対値はPWMへ
 }
 ```
@@ -100,12 +103,19 @@ typedef struct { float x, y, theta; } Pose;
 
 // dsx, dsy: 計測輪の移動量[mm]、dth: IMUの角度変化[rad]
 void Odom_Update(Pose *p, float dsx, float dsy, float dth) {
-    float dx = dsx + Y_OFF * dth;   // 旋回で回った分を除く
-    float dy = dsy - X_OFF * dth;
+    float dx = dsx + Y_OFF * dth;   
+    float dy = dsy - X_OFF * dth; //旋回分の補正
+	    //計測論は中心から離れているため、その場で旋回しただけで回る
+	    //旋回で回る距離 = 中心からの距離×角度(rad)となる
+	    //これを打ち消す
     float th = p->theta + dth * 0.5f; // 区間の中間の向き
     p->x += dx * cosf(th) - dy * sinf(th);
     p->y += dx * sinf(th) + dy * cosf(th);
-    p->theta += dth;
+	    //`dx`と`dy`はロボットから見た移動量なので、向き`th`
+	    //だけ回転させてフィールド上の移動量にします。例えばロボ
+	    //ットが左に90°向いた状態で前へ10mm進むと、フィールドではxが
+	    //0、yが10mm増える
+    p->theta += dth;//現在値への加算
 }
 ```
 
