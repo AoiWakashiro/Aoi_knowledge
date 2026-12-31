@@ -1,3 +1,5 @@
+### エンコーダー使用時の構造体
+
 C++との違い
 
 |役割|C++|C言語|
@@ -10,6 +12,28 @@ C++との違い
 [[../02.2制御/ロータリーエンコーダー制御|ロータリーエンコーダー制御]]のコード解説
 
 ②Encoder
+元のコード
+```c
+#define MM_PER_COUNT (3.14159265f * 50.0f / 2000.0f)
+
+typedef struct { TIM_HandleTypeDef *htim; uint16_t prev; } Encoder;
+
+void Encoder_Init(Encoder *e, TIM_HandleTypeDef *htim) {
+    e->htim = htim;
+    HAL_TIM_Encoder_Start(htim, TIM_CHANNEL_ALL);
+    e->prev = __HAL_TIM_GET_COUNTER(htim);
+}
+
+// 前回からの移動距離[mm]
+float Encoder_Delta(Encoder *e) {
+    uint16_t now = __HAL_TIM_GET_COUNTER(e->htim);
+    int16_t diff = (int16_t)(now - e->prev); // オーバーフローも正しく扱える
+    e->prev = now;
+    return diff * MM_PER_COUNT;
+}
+```
+
+`typedef` で名前を付けると、`struct` と書かずに `Encoder` 型として使える。
 ```c
 typedef struct {
     TIM_HandleTypeDef *htim;  // 使うタイマ(の場所)
@@ -17,3 +41,13 @@ typedef struct {
 } Encoder;
 ```
 
+
+```c
+Encoder enc_x, enc_y;          // 実体を2個作る
+Encoder_Init(&enc_x, &htim2);  // &はアドレスを渡す
+Encoder_Init(&enc_y, &htim3);
+float dsx = Encoder_Delta(&enc_x);
+```
+
+関数内の `e->prev` は `(*e).prev` と同じで、「eが指す構造体のprev」です。ポインタで渡すので、呼び出し元の `prev` が書き換わり、次の呼び出しに残ります。値渡し(`Encoder e`)にするとコピーが変わるだけなので、正しく動きません。
+`prev` を構造体に持たせることで、同じ関数を何個のエンコーダにも使いまわせる。
