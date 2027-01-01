@@ -27,7 +27,6 @@ int main() {
     count();
     count();
 }
-
 ```
 
 実行結果
